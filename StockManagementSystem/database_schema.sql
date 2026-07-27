@@ -1,11 +1,9 @@
--- phpMyAdmin SQL Dump
--- version 3.3.9
--- http://www.phpmyadmin.net
---
--- Host: localhost
--- Generation Time: Mar 03, 2020 at 10:05 AM
--- Server version: 5.1.53
--- PHP Version: 5.3.4
+-- ============================================
+-- Stock Management System Database Schema
+-- Author: Chatush Raj
+-- Database: fs
+-- Compatible with MySQL 8.x
+-- ============================================
 
 SET SQL_MODE="NO_AUTO_VALUE_ON_ZERO";
 
