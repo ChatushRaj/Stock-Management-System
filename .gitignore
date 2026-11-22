@@ -63,7 +63,3 @@ Desktop.ini
 .env
 .env.*
 
-########################################
-# Local Database Configuration
-########################################
-StockManagementSystem/src/MainFiles/DBConnect.java

@@ -36,10 +36,6 @@ public class Login extends javax.swing.JDialog {
         });
     }
 
-    Login() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-    }
-
     /**
      * Builds the login screen's layout by hand (branded split panel +
      * card-based form) instead of using NetBeans GroupLayout. All the
