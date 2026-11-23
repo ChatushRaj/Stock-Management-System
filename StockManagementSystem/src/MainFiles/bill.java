@@ -38,6 +38,7 @@ public class bill extends javax.swing.JFrame {
             @Override
             public void windowOpened(java.awt.event.WindowEvent e) {
                 AppTheme.fadeIn(bill.this);
+                loadInvoice(false);
             }
         });
     }
@@ -199,6 +200,28 @@ public class bill extends javax.swing.JFrame {
     }
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        if (!loadInvoice(true)) {
+            return;
+        }
+        MessageFormat header = new MessageFormat("Invoice Print");
+        MessageFormat footer = new MessageFormat("Page");
+        try {
+            jTable1.print(JTable.PrintMode.FIT_WIDTH, header, footer);
+        } catch (PrinterException ex) {
+            Logger.getLogger(bill.class.getName()).log(Level.SEVERE, null, ex);
+            JOptionPane.showMessageDialog(this, "The bill could not be printed. Please check your printer settings.",
+                    "Print Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    /**
+     * Loads the most recent invoice into the table and fills in the bill
+     * number, date and total. Called when the window opens and before printing.
+     *
+     * @param warnIfEmpty show a message when no invoice exists yet
+     * @return true if an invoice was loaded
+     */
+    private boolean loadInvoice(boolean warnIfEmpty) {
         DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0); // clear existing rows so repeated prints don't duplicate data
 
@@ -210,7 +233,7 @@ public class bill extends javax.swing.JFrame {
         if (con == null) {
             JOptionPane.showMessageDialog(this, "Could not connect to the database. Please try again later.",
                     "Database Error", JOptionPane.ERROR_MESSAGE);
-            return;
+            return false;
         }
 
         try (Statement stmt = con.createStatement();
@@ -235,14 +258,16 @@ public class bill extends javax.swing.JFrame {
             if (model.getRowCount() == 0) {
                 jLabel2.setText("");
                 jLabel4.setText("");
-                JOptionPane.showMessageDialog(this, "No invoice has been generated yet.",
-                        "No Invoice", JOptionPane.INFORMATION_MESSAGE);
-                return;
+                if (warnIfEmpty) {
+                    JOptionPane.showMessageDialog(this, "No invoice has been generated yet.",
+                            "No Invoice", JOptionPane.INFORMATION_MESSAGE);
+                }
+                return false;
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Unable to load the bill. Please try again.",
                     "Error", JOptionPane.ERROR_MESSAGE);
-            return;
+            return false;
         } finally {
             try {
                 con.close();
@@ -260,17 +285,8 @@ public class bill extends javax.swing.JFrame {
             }
         }
         jLabel6.setText(String.format("%.2f", sum));
-
-        MessageFormat header = new MessageFormat("Invoice Print");
-        MessageFormat footer = new MessageFormat("Page");
-        try {
-            jTable1.print(JTable.PrintMode.FIT_WIDTH, header, footer);
-        } catch (PrinterException ex) {
-            Logger.getLogger(bill.class.getName()).log(Level.SEVERE, null, ex);
-            JOptionPane.showMessageDialog(this, "The bill could not be printed. Please check your printer settings.",
-                    "Print Error", JOptionPane.WARNING_MESSAGE);
-        }
-    }//GEN-LAST:event_jButton1ActionPerformed
+        return true;
+    }
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
 this.setVisible(false);

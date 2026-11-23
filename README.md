@@ -15,13 +15,27 @@
 
 ---
 
+## Demo
+
+A complete sale recorded from the running app against MySQL: sign in → search and add items to the cart → checkout → invoice → sales report → product return → supplier approvals → updated inventory.
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="Stock Management System demo of a complete sale" width="760">
+</p>
+
 ## Screenshots
 
 | Login | Dashboard |
 |:---:|:---:|
 | ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
-| **Inventory** | **Search & sell** |
-| ![Inventory](docs/screenshots/inventory.png) | ![Search and sell](docs/screenshots/search-and-sell.png) |
+| **Search & sell** | **Cart & checkout** |
+| ![Search and sell](docs/screenshots/search-and-sell.png) | ![Cart and checkout](docs/screenshots/cart.png) |
+| **Invoice** | **Sales report by date** |
+| ![Invoice](docs/screenshots/invoice.png) | ![Track sales](docs/screenshots/track-sales.png) |
+| **Product return** | **Supplier approves restock requests** |
+| ![Product return](docs/screenshots/return.png) | ![Supplier approval](docs/screenshots/supplier-approve.png) |
+| **Inventory** | |
+| ![Inventory](docs/screenshots/inventory.png) | |
 
 ## Features
 

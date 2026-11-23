@@ -36,6 +36,7 @@ public class supplierapprove extends javax.swing.JFrame {
             @Override
             public void windowOpened(java.awt.event.WindowEvent e) {
                 AppTheme.fadeIn(supplierapprove.this);
+                jButton1ActionPerformed(null); // load pending purchase requests
             }
         });
     }

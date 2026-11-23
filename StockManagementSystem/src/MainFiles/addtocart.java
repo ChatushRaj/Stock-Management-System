@@ -36,6 +36,7 @@ public class addtocart extends javax.swing.JFrame {
             @Override
             public void windowOpened(java.awt.event.WindowEvent e) {
                 AppTheme.fadeIn(addtocart.this);
+                jButton1ActionPerformed(null); // show the current cart straight away
             }
         });
     }
