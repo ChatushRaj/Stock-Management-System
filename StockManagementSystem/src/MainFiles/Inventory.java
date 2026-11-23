@@ -33,6 +33,7 @@ public class Inventory extends javax.swing.JFrame {
             @Override
             public void windowOpened(java.awt.event.WindowEvent e) {
                 AppTheme.fadeIn(Inventory.this);
+                loadInventory();
             }
         });
     }
@@ -149,6 +150,11 @@ public class Inventory extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2MouseClicked
 
     private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
+        // Refresh is handled by jButton1ActionPerformed (works for mouse and keyboard).
+    }//GEN-LAST:event_jButton1MouseClicked
+
+    /** Loads every inventory row into the table. Called when the window opens and on Refresh. */
+    private void loadInventory() {
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0); // clear existing rows so refreshing doesn't duplicate data
 
@@ -190,10 +196,10 @@ public class Inventory extends javax.swing.JFrame {
                 // ignore errors while closing
             }
         }
-    }//GEN-LAST:event_jButton1MouseClicked
+    }
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        loadInventory();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed

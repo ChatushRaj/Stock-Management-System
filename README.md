@@ -20,8 +20,8 @@
 | Login | Dashboard |
 |:---:|:---:|
 | ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
-| **Search & sell** | **Add product** |
-| ![Search and sell](docs/screenshots/search-and-sell.png) | ![Add product](docs/screenshots/add-product.png) |
+| **Inventory** | **Search & sell** |
+| ![Inventory](docs/screenshots/inventory.png) | ![Search and sell](docs/screenshots/search-and-sell.png) |
 
 ## Features
 

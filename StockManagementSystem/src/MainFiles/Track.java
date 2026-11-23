@@ -119,7 +119,7 @@ public class Track extends javax.swing.JFrame {
         searchCard.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 18, 14, 18));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13));
-        jLabel2.setText("Search by Date");
+        jLabel2.setText("Search by Date (YYYY-MM-DD)");
         jLabel2.setForeground(AppTheme.TEXT_MUTED);
 
         bid.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
@@ -189,7 +189,7 @@ public class Track extends javax.swing.JFrame {
             return;
         }
 
-        String query = "SELECT invoice_no, item_id, item_name, quantity, price, date FROM bill WHERE date = ?";
+        String query = "SELECT invoice_no, item_id, item_name, quantity, price, date FROM bill WHERE DATE(date) = ?";
 
         Connection con = DBConnect.ConnectDb();
         if (con == null) {
