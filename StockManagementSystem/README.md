@@ -140,4 +140,4 @@ This started as a college project and has been substantially cleaned up:
 
 ## License
 
-This project is provided for educational/portfolio purposes.
+Copyright © 2026 Chatush Raj Thotamsetty. All rights reserved. See [LICENSE](../LICENSE).

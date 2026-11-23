@@ -9,7 +9,7 @@
 [![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)](#)
 [![JDBC](https://img.shields.io/badge/JDBC-Connector%2FJ%208.0-4479A1)](#)
 [![Ant](https://img.shields.io/badge/Build-Ant%20%2F%20NetBeans-A81C7D?logo=apacheant&logoColor=white)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/License-All%20rights%20reserved-red.svg)](LICENSE)
 
 </div>
 
@@ -141,4 +141,6 @@ The full list of fixes and the reasoning behind the redesign is in [docs/DEVELOP
 
 ## License
 
-[MIT](LICENSE) © Chatush Raj
+Copyright © 2026 Chatush Raj Thotamsetty. **All rights reserved.**
+
+This code is published for viewing and evaluation only. It may not be copied, reused, modified or redistributed, in whole or in part, without written permission. See [LICENSE](LICENSE) for the full terms.

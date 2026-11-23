@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Copyright (c) 2026 Chatush Raj Thotamsetty. All rights reserved.
+ * Not licensed for reuse - see LICENSE in the repository root.
  */
 package MainFiles;
 import java.sql.Connection;

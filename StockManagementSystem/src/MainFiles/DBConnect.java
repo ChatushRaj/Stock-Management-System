@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Chatush Raj Thotamsetty. All rights reserved.
+ * Not licensed for reuse - see LICENSE in the repository root.
+ */
 package MainFiles;
 
 import java.sql.Connection;
