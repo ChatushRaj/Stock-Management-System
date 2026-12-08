@@ -15,6 +15,10 @@
 
 ---
 
+## ▶ Demo video (24 s)
+
+[▶ Watch the 24-second demo](docs/demo.mp4)
+
 ## Demo
 
 A complete sale recorded from the running app against MySQL: sign in → search and add items to the cart → checkout → invoice → sales report → product return → supplier approvals → updated inventory.
