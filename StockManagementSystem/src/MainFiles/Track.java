@@ -61,7 +61,7 @@ public class Track extends javax.swing.JFrame {
 
             },
             new String [] {
-                "billno", "item_id", "item_name", "quntatity", "price", "date"
+                "billno", "item_id", "item_name", "quantity", "price", "date"
             }
         ) {
             boolean[] canEdit = new boolean [] {

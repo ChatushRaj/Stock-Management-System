@@ -102,7 +102,7 @@ public class returnproduct extends javax.swing.JFrame {
 
             },
             new String [] {
-                "item_id", "item_name", "quntatity", "price", "totalprice"
+                "item_id", "item_name", "quantity", "price", "totalprice"
             }
         ) {
             boolean[] canEdit = new boolean [] {

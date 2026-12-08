@@ -111,7 +111,7 @@ public class Searchproduct extends javax.swing.JFrame {
 
             },
             new String [] {
-                "item_id", "item_name", "quntatity", "price", "mfd", "exp", "batchno"
+                "item_id", "item_name", "quantity", "price", "mfd", "exp", "batchno"
             }
         ) {
             boolean[] canEdit = new boolean [] {

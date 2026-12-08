@@ -38,6 +38,8 @@ public final class AppTheme {
     public static final Color TEXT_PRIMARY   = new Color(0x1E293B);
     public static final Color TEXT_MUTED     = new Color(0x64748B);
     public static final Color TABLE_STRIPE   = new Color(0xF1F5F9);
+    public static final Color TABLE_HEADER_BG   = new Color(0xE2E8F0); // light slate header band
+    public static final Color TABLE_HEADER_TEXT = new Color(0x0F172A); // near-black header text
     public static final Color TABLE_SELECTION = new Color(0xDBEAFE);
     public static final Color SUCCESS        = new Color(0x16A34A);
     public static final Color DANGER         = new Color(0xDC2626);
@@ -106,8 +108,8 @@ public final class AppTheme {
         UIManager.put("Table.showHorizontalLines", true);
         UIManager.put("Table.showVerticalLines", false);
         UIManager.put("TableHeader.font", boldFont);
-        UIManager.put("TableHeader.background", PRIMARY_DARK);
-        UIManager.put("TableHeader.foreground", Color.WHITE);
+        UIManager.put("TableHeader.background", TABLE_HEADER_BG);
+        UIManager.put("TableHeader.foreground", TABLE_HEADER_TEXT);
 
         // Scroll panes / panels
         UIManager.put("ScrollPane.background", SURFACE);
@@ -145,10 +147,29 @@ public final class AppTheme {
 
         JTableHeader header = table.getTableHeader();
         if (header != null) {
-            header.setBackground(PRIMARY_DARK);
-            header.setForeground(Color.WHITE);
+            header.setBackground(TABLE_HEADER_BG);
+            header.setForeground(TABLE_HEADER_TEXT);
             header.setFont(header.getFont().deriveFont(Font.BOLD));
             header.setPreferredSize(new java.awt.Dimension(header.getPreferredSize().width, 30));
+            // Paint the header cells ourselves: some look-and-feels (Nimbus, Windows) ignore
+            // setBackground on headers, which left white text on a light grey band.
+            final Font headerFont = header.getFont();
+            header.setDefaultRenderer(new DefaultTableCellRenderer() {
+                @Override
+                public Component getTableCellRendererComponent(JTable tbl, Object value, boolean isSelected,
+                        boolean hasFocus, int row, int column) {
+                    super.getTableCellRendererComponent(tbl, value, false, false, row, column);
+                    setOpaque(true);
+                    setBackground(TABLE_HEADER_BG);
+                    setForeground(TABLE_HEADER_TEXT);
+                    setFont(headerFont);
+                    setHorizontalAlignment(LEFT);
+                    setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                            javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 1, BORDER),
+                            javax.swing.BorderFactory.createEmptyBorder(0, 8, 0, 8)));
+                    return this;
+                }
+            });
         }
 
         DefaultTableCellRenderer stripedRenderer = new DefaultTableCellRenderer() {

@@ -104,7 +104,7 @@ public class Purchase extends javax.swing.JFrame {
 
             },
             new String [] {
-                "item_id", "item_name", "quntatity", "price"
+                "item_id", "item_name", "quantity", "price"
             }
         ) {
             boolean[] canEdit = new boolean [] {
