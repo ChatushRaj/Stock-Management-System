@@ -15,11 +15,11 @@
 
 ---
 
-## ▶ Demo video (24 s)
+## ▶ Walkthrough video (2 min 29 s)
 
-[▶ Watch the 24-second demo](docs/demo.mp4)
+[**Watch the walkthrough**](docs/walkthrough.mp4), recorded from the running app against MySQL. The retailer adds a product, checks the inventory, sells two items (checkout deducts stock in one transaction) and gets the invoice, then requests a restock; the supplier signs in and approves it (stock 39 → 89), and the retailer finds the day's sale in Track Sales.
 
-## Demo
+## Preview
 
 A complete sale recorded from the running app against MySQL: sign in → search and add items to the cart → checkout → invoice → sales report → product return → supplier approvals → updated inventory.
 
